@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ploomira — Privacy Policy</title>
+<link rel="shortcut icon" href="bloom-extension/icons/icon128.png">
+<link rel="icon" type="image/png" sizes="128x128" href="bloom-extension/icons/icon128.png">
+<link rel="apple-touch-icon" href="bloom-extension/icons/ploomira-logo.png">
+<meta property="og:title" content="Ploomira — Privacy Policy">
+<meta property="og:description" content="We built Ploomira to protect you — not to profit from your data. Read how we handle your information.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Nunito:wght@300;400;600;700&family=Libre+Baskerville:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dawn:   #FFF5E6;
+  --petal:  #FFD4A8;
+  --amber:  #F4A05A;
+  --terra:  #C96B2E;
+  --moss:   #4A7C59;
+  --sage:   #7BAB8B;
+  --leaf:   #B8D4BE;
+  --sky:    #E8F4FD;
+  --plum:   #6B4C7A;
+  --ink:    #2C1810;
+  --stone:  #7A6358;
+  --radius: 24px;
+  --radius-sm: 14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--dawn);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ── CUSTOM CURSOR ── */
+.cursor-dot {
+  width: 8px; height: 8px;
+  background: var(--amber);
+  border-radius: 50%;
+  position: fixed; pointer-events: none;
+  z-index: 9999; transform: translate(-50%, -50%);
+  transition: transform 0.1s;
+  mix-blend-mode: multiply;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(255,245,230,0.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(196,107,46,0.15);
+}
+.nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo { height: 56px; width: auto; max-width: 220px; object-fit: contain; }
+.hamburger { display: flex; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 6px; }
+.hamburger span { display: block; width: 22px; height: 1.5px; background: var(--ink); transition: all 0.35s cubic-bezier(.4,0,.2,1); transform-origin: center; }
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(4.5px, 4.5px); }
+.hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(4.5px, -4.5px); }
+.nav-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: 280px;
+  background: var(--ink); z-index: 99;
+  transform: translateX(100%);
+  transition: transform 0.45s cubic-bezier(.4,0,.2,1);
+  padding: 90px 32px 40px;
+  display: flex; flex-direction: column;
+}
+.nav-drawer.open { transform: translateX(0); }
+.nav-drawer a {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem; font-weight: 400; font-style: italic;
+  color: var(--petal); text-decoration: none;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255,212,168,0.1);
+  transition: color 0.2s, padding-left 0.2s;
+  display: block;
+}
+.nav-drawer a:hover { color: var(--amber); padding-left: 8px; }
+.nav-drawer a:last-child { border: none; }
+.nav-overlay {
+  position: fixed; inset: 0; background: rgba(44,24,16,0.5);
+  z-index: 98; opacity: 0; pointer-events: none;
+  transition: opacity 0.4s;
+}
+.nav-overlay.open { opacity: 1; pointer-events: all; }
+.nav-links-desktop { display: none; }
+@media (min-width: 900px) {
+  .hamburger { display: none; }
+  .nav-links-desktop { display: flex; align-items: center; gap: 36px; }
+  .nav-links-desktop a {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem; font-weight: 600;
+    color: var(--stone); text-decoration: none;
+    letter-spacing: 0.3px; transition: color 0.2s;
+  }
+  .nav-links-desktop a:hover { color: var(--terra); }
+  .nav-cta {
+    background: var(--terra) !important; color: white !important;
+    padding: 10px 24px; border-radius: 50px;
+    transition: background 0.2s !important, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--moss) !important; transform: scale(1.04); }
+}
+
+/* ── FLOATING PETALS ── */
+.petal {
+  position: fixed; pointer-events: none;
+  border-radius: 50% 0 50% 0;
+  opacity: 0.12;
+  animation: float linear infinite;
+  z-index: 0;
+}
+.petal:nth-child(1)  { width:70px;  height:70px;  background:var(--amber); top:12%; left:4%;   animation-duration:15s; animation-delay:0s; }
+.petal:nth-child(2)  { width:45px;  height:45px;  background:var(--sage);  top:28%; right:6%;  animation-duration:19s; animation-delay:-5s; }
+.petal:nth-child(3)  { width:90px;  height:90px;  background:var(--petal); top:55%; left:2%;   animation-duration:23s; animation-delay:-9s; }
+.petal:nth-child(4)  { width:35px;  height:35px;  background:var(--terra); top:70%; right:8%;  animation-duration:17s; animation-delay:-3s; }
+.petal:nth-child(5)  { width:55px;  height:55px;  background:var(--leaf);  top:8%;  right:20%; animation-duration:21s; animation-delay:-11s; }
+.petal:nth-child(6)  { width:40px;  height:40px;  background:var(--amber); top:45%; left:12%;  animation-duration:18s; animation-delay:-7s; }
+.petal:nth-child(7)  { width:60px;  height:60px;  background:var(--moss);  top:85%; left:30%;  animation-duration:25s; animation-delay:-13s; }
+.petal:nth-child(8)  { width:28px;  height:28px;  background:var(--petal); top:92%; right:35%; animation-duration:14s; animation-delay:-2s; }
+
+@keyframes float {
+  0%   { transform: translateY(0)    rotate(0deg); }
+  33%  { transform: translateY(-24px) rotate(120deg); }
+  66%  { transform: translateY(12px) rotate(240deg); }
+  100% { transform: translateY(0)    rotate(360deg); }
+}
+
+/* ── HERO ── */
+#hero {
+  min-height: 70svh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 120px 24px 80px;
+  position: relative; overflow: hidden;
+  background: linear-gradient(160deg, #FFF9F0 0%, #FFF0D4 50%, #FFE4B8 100%);
+}
+
+.sun-ring {
+  position: absolute; top: -120px; left: 50%;
+  transform: translateX(-50%);
+  width: 700px; height: 700px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(244,160,90,0.18) 0%, transparent 68%);
+  pointer-events: none;
+  animation: pulse-ring 6s ease-in-out infinite;
+}
+@keyframes pulse-ring {
+  0%, 100% { transform: translateX(-50%) scale(1); opacity: 1; }
+  50%       { transform: translateX(-50%) scale(1.06); opacity: 0.7; }
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.75);
+  border: 1px solid rgba(196,107,46,0.25);
+  border-radius: 50px; padding: 8px 20px;
+  font-size: 0.78rem; font-weight: 700;
+  color: var(--terra); letter-spacing: 0.6px;
+  margin-bottom: 28px;
+  backdrop-filter: blur(8px);
+  animation: riseUp 0.7s ease both;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-weight: 900; line-height: 1.1;
+  color: var(--ink); margin-bottom: 20px;
+  animation: riseUp 0.85s 0.1s ease both;
+}
+.hero-title em { font-style: italic; color: var(--terra); }
+
+.hero-sub {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: var(--stone); max-width: 580px; line-height: 1.7;
+  animation: riseUp 0.9s 0.2s ease both;
+  margin-bottom: 12px;
+}
+
+.hero-date {
+  font-size: 0.8rem; color: var(--stone); opacity: 0.7;
+  animation: riseUp 1s 0.3s ease both;
+}
+
+@keyframes riseUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── CONTENT AREA ── */
+.content {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 60px 24px 100px;
+  position: relative; z-index: 1;
+}
+
+/* ── SECTION CARDS ── */
+.section-card {
+  background: rgba(255,255,255,0.72);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(196,107,46,0.12);
+  border-radius: var(--radius);
+  padding: 40px 44px;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+  opacity: 0; transform: translateY(32px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.section-card.visible { opacity: 1; transform: translateY(0); }
+.section-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--amber), var(--terra), var(--moss));
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+@media (max-width: 640px) {
+  .section-card { padding: 28px 22px; }
+}
+
+/* card accent colour variations */
+.card-green::before  { background: linear-gradient(90deg, var(--sage), var(--moss)); }
+.card-plum::before   { background: linear-gradient(90deg, #b57abf, var(--plum)); }
+.card-sky::before    { background: linear-gradient(90deg, #90cdf4, #3b82f6); }
+.card-stone::before  { background: linear-gradient(90deg, var(--stone), var(--ink)); }
+
+/* ── SECTION HEADING ── */
+.section-icon {
+  font-size: 2rem; margin-bottom: 10px; display: block;
+  animation: bob 3s ease-in-out infinite;
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-5px); }
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.45rem; font-weight: 700; color: var(--ink);
+  margin-bottom: 14px; line-height: 1.25;
+}
+.section-body {
+  font-size: 0.97rem; line-height: 1.8; color: var(--stone);
+}
+.section-body p { margin-bottom: 14px; }
+.section-body p:last-child { margin-bottom: 0; }
+.section-body strong { color: var(--ink); font-weight: 700; }
+.section-body a { color: var(--terra); text-decoration: underline; text-underline-offset: 3px; }
+.section-body a:hover { color: var(--moss); }
+
+/* ── DATA TABLE ── */
+.data-table {
+  width: 100%; border-collapse: collapse;
+  margin: 18px 0; font-size: 0.9rem;
+}
+.data-table th {
+  background: rgba(196,107,46,0.08);
+  color: var(--terra); font-weight: 700;
+  text-align: left; padding: 10px 14px;
+  border-bottom: 2px solid rgba(196,107,46,0.2);
+  font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.data-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(196,107,46,0.08);
+  color: var(--stone); line-height: 1.5;
+}
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: rgba(196,107,46,0.03); }
+.badge {
+  display: inline-block;
+  padding: 3px 10px; border-radius: 50px;
+  font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.3px;
+}
+.badge-local  { background: rgba(74,124,89,0.15); color: var(--moss); }
+.badge-ext    { background: rgba(244,160,90,0.2);  color: var(--terra); }
+.badge-none   { background: rgba(122,99,88,0.12);  color: var(--stone); }
+
+/* ── HIGHLIGHT BOX ── */
+.highlight-box {
+  background: linear-gradient(135deg, rgba(74,124,89,0.08), rgba(123,171,139,0.12));
+  border: 1px solid rgba(74,124,89,0.22);
+  border-radius: var(--radius-sm);
+  padding: 18px 22px; margin: 18px 0;
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.highlight-box .hi-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+.highlight-box p { font-size: 0.92rem; color: var(--stone); line-height: 1.7; margin: 0; }
+.highlight-box strong { color: var(--moss); }
+
+.warn-box {
+  background: linear-gradient(135deg, rgba(244,160,90,0.1), rgba(201,107,46,0.08));
+  border: 1px solid rgba(196,107,46,0.25);
+  border-radius: var(--radius-sm);
+  padding: 18px 22px; margin: 18px 0;
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.warn-box .hi-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+.warn-box p { font-size: 0.92rem; color: var(--stone); line-height: 1.7; margin: 0; }
+.warn-box strong { color: var(--terra); }
+
+/* ── TOC ── */
+.toc-card {
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(196,107,46,0.15);
+  border-radius: var(--radius);
+  padding: 32px 40px; margin-bottom: 40px;
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.toc-card.visible { opacity: 1; transform: translateY(0); }
+.toc-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; font-weight: 700; color: var(--ink);
+  margin-bottom: 16px;
+}
+.toc-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.toc-list a {
+  color: var(--terra); text-decoration: none;
+  font-size: 0.92rem; font-weight: 600;
+  display: flex; align-items: center; gap: 8px;
+  transition: color 0.2s, gap 0.2s;
+}
+.toc-list a:hover { color: var(--moss); gap: 12px; }
+.toc-list a::before {
+  content: '→';
+  font-size: 0.8rem; opacity: 0.6;
+  transition: opacity 0.2s;
+}
+.toc-list a:hover::before { opacity: 1; }
+@media (max-width: 640px) { .toc-card { padding: 24px 20px; } }
+
+/* ── CONTACT STRIP ── */
+.contact-strip {
+  background: var(--ink);
+  border-radius: var(--radius);
+  padding: 48px 44px;
+  text-align: center; margin-bottom: 28px;
+  opacity: 0; transform: translateY(32px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  position: relative; overflow: hidden;
+}
+.contact-strip.visible { opacity: 1; transform: translateY(0); }
+.contact-strip::after {
+  content: '🌿';
+  font-size: 8rem; position: absolute;
+  right: -20px; bottom: -20px;
+  opacity: 0.07; pointer-events: none;
+}
+.contact-strip h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.9rem; color: var(--petal); font-weight: 700;
+  margin-bottom: 12px;
+}
+.contact-strip p { color: rgba(255,212,168,0.7); font-size: 0.97rem; line-height: 1.7; margin-bottom: 28px; }
+.contact-strip a.btn {
+  display: inline-block;
+  background: var(--amber); color: var(--ink);
+  padding: 14px 36px; border-radius: 50px;
+  font-weight: 700; font-size: 0.95rem;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+.contact-strip a.btn:hover { background: var(--petal); transform: scale(1.04); }
+@media (max-width: 640px) { .contact-strip { padding: 32px 22px; } }
+
+/* ── PROGRESS BAR ── */
+.reading-bar {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: linear-gradient(90deg, var(--amber), var(--terra), var(--moss));
+  z-index: 200; width: 0%;
+  transition: width 0.1s linear;
+}
+
+/* ── BACK TO TOP ── */
+.back-top {
+  position: fixed; bottom: 28px; right: 28px;
+  width: 46px; height: 46px;
+  background: var(--terra); color: white;
+  border: none; border-radius: 50%;
+  font-size: 1.2rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transform: translateY(16px);
+  transition: opacity 0.3s, transform 0.3s, background 0.2s;
+  z-index: 90;
+}
+.back-top.show { opacity: 1; transform: translateY(0); }
+.back-top:hover { background: var(--moss); }
+
+/* ── FOOTER ── */
+footer {
+  text-align: center; padding: 32px 24px 48px;
+  font-size: 0.82rem; color: var(--stone); opacity: 0.7;
+  border-top: 1px solid rgba(196,107,46,0.1);
+}
+footer a { color: var(--terra); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+/* ── DIVIDER ── */
+.divider {
+  display: flex; align-items: center; gap: 16px;
+  margin: 32px 0; color: var(--stone); opacity: 0.4; font-size: 0.85rem;
+}
+.divider::before, .divider::after {
+  content: ''; flex: 1; height: 1px; background: currentColor;
+}
+</style>
+</head>
+<body>
+
+<!-- Reading progress bar -->
+<div class="reading-bar" id="reading-bar"></div>
+
+<!-- Custom cursor -->
+<div class="cursor-dot" id="cursor-dot"></div>
+
+<!-- Floating petals -->
+<div class="petal"></div>
+<div class="petal"></div>
+<div class="petal"></div>
+<div class="petal"></div>
+<div class="petal"></div>
+<div class="petal"></div>
+<div class="petal"></div>
+<div class="petal"></div>
+
+<!-- Nav overlay -->
+<div class="nav-overlay" id="nav-overlay"></div>
+
+<!-- Nav drawer -->
+<div class="nav-drawer" id="nav-drawer">
+  <a href="index.html">Home</a>
+  <a href="privacy-policy.html">Privacy</a>
+  <a href="index.html#features">Features</a>
+  <a href="index.html#install">Install</a>
+</div>
+
+<!-- Nav -->
+<nav>
+  <a href="index.html" class="nav-brand">
+    <img src="bloom-extension/icons/ploomira-logo.png" alt="Ploomira" class="nav-logo">
+  </a>
+  <div class="nav-links-desktop">
+    <a href="index.html">Home</a>
+    <a href="index.html#features">Features</a>
+    <a href="index.html#install" class="nav-cta">Install Free</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="sun-ring"></div>
+  <span class="hero-eyebrow">🌿 Transparency First</span>
+  <h1 class="hero-title">Our <em>Privacy</em> Promise</h1>
+  <p class="hero-sub">We built Ploomira to protect you — not to profit from your data. Everything you do stays on your device. Full stop.</p>
+  <p class="hero-date">Last updated: March 2026 &nbsp;·&nbsp; Effective immediately</p>
+</section>
+
+<!-- Main content -->
+<main class="content">
+
+  <!-- Table of contents -->
+  <div class="toc-card reveal">
+    <p class="toc-title">In this policy</p>
+    <ul class="toc-list">
+      <li><a href="#local-storage">What we store locally</a></li>
+      <li><a href="#external">The only external request we make</a></li>
+      <li><a href="#incognito">Incognito mode</a></li>
+      <li><a href="#permissions">Why we need broad permissions</a></li>
+      <li><a href="#no-sell">What we will never do</a></li>
+      <li><a href="#children">Children's privacy</a></li>
+      <li><a href="#changes">Changes to this policy</a></li>
+      <li><a href="#contact">Contact us</a></li>
+    </ul>
+  </div>
+
+  <!-- 1. Local storage -->
+  <div class="section-card card-green reveal" id="local-storage">
+    <span class="section-icon">💾</span>
+    <h2 class="section-title">What we store — locally, on your device</h2>
+    <div class="section-body">
+      <p>Ploomira stores all of your personal data in <strong>Chrome's local extension storage</strong> (`chrome.storage.local`). This data never leaves your device and is never transmitted to Ploomira's servers, because Ploomira has no servers.</p>
+
+      <div class="highlight-box">
+        <span class="hi-icon">🔒</span>
+        <p><strong>Your data stays with you.</strong> Everything in the table below is stored in your browser, on your machine. Uninstalling the extension deletes it permanently.</p>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>What it contains</th>
+            <th>Where it goes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Block rules</strong></td>
+            <td>The list of domains you have chosen to block or redirect</td>
+            <td><span class="badge badge-local">Local only</span></td>
+          </tr>
+          <tr>
+            <td><strong>Redirect destinations</strong></td>
+            <td>Healthy sites you've chosen to be redirected to</td>
+            <td><span class="badge badge-local">Local only</span></td>
+          </tr>
+          <tr>
+            <td><strong>Streak & redirect count</strong></td>
+            <td>How many redirects you've made today and your current streak days</td>
+            <td><span class="badge badge-local">Local only</span></td>
+          </tr>
+          <tr>
+            <td><strong>Daily time usage</strong></td>
+            <td>Time spent per rule (e.g. "social media: 12 min today")</td>
+            <td><span class="badge badge-local">Local only</span></td>
+          </tr>
+          <tr>
+            <td><strong>Mood journal entries</strong></td>
+            <td>Emoji mood check-ins logged during redirect screens</td>
+            <td><span class="badge badge-local">Local only</span></td>
+          </tr>
+          <tr>
+            <td><strong>Focus sessions</strong></td>
+            <td>Named focus sessions and the sites allowed during them</td>
+            <td><span class="badge badge-local">Local only</span></td>
+          </tr>
+          <tr>
+            <td><strong>Domain classifications</strong></td>
+            <td>A cache of up to 500 recently visited domains and their detected category</td>
+            <td><span class="badge badge-local">Local only</span></td>
+          </tr>
+          <tr>
+            <td><strong>App settings</strong></td>
+            <td>Classification mode, notification preferences, and UI preferences</td>
+            <td><span class="badge badge-local">Local only</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 2. External request -->
+  <div class="section-card reveal" id="external">
+    <span class="section-icon">🌐</span>
+    <h2 class="section-title">The only external request we make</h2>
+    <div class="section-body">
+      <p>In <strong>cloud classification mode</strong> (the default), when Ploomira encounters a domain that isn't already in your block rules, it asks Cloudflare's Family DNS service whether the domain is classified as adult content.</p>
+
+      <div class="warn-box">
+        <span class="hi-icon">📡</span>
+        <p>Only the <strong>bare domain name</strong> is sent (e.g. <code style="background:rgba(196,107,46,0.1);padding:2px 6px;border-radius:4px;font-family:monospace;">example.com</code>). No URLs, no page content, no user identity, no cookies, and no browsing history are included in this request.</p>
+      </div>
+
+      <p>This request goes to <strong>Cloudflare Family DNS-over-HTTPS</strong> (<a href="https://one.one.one.one/family/" target="_blank" rel="noopener">one.one.one.one/family</a>), a public DNS resolver operated by Cloudflare, Inc. The result is cached locally in your browser to avoid repeated requests for the same domain.</p>
+
+      <p>You can switch to <strong>local classification mode</strong> in the extension settings at any time. In local mode, no external requests of any kind are made — the extension only uses your manually configured block rules.</p>
+
+      <div class="highlight-box">
+        <span class="hi-icon">✅</span>
+        <p>Cloudflare's DNS resolver is governed by <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare's own privacy policy</a>. They have committed to never selling user data and to deleting query logs within 24 hours. Ploomira has no relationship with Cloudflare — we simply use their public service.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Incognito -->
+  <div class="section-card card-plum reveal" id="incognito">
+    <span class="section-icon">🕵️</span>
+    <h2 class="section-title">Incognito mode</h2>
+    <div class="section-body">
+      <p>Ploomira uses <strong><code style="background:rgba(107,76,122,0.12);padding:2px 6px;border-radius:4px;font-family:monospace;">incognito: "spanning"</code></strong> in its manifest. This means the extension is active in private (incognito) browsing windows, applying the same block rules you've configured.</p>
+
+      <p>We do this intentionally — because if the extension only worked in regular windows, users could simply open an incognito tab to bypass every rule they set for themselves. That would defeat the entire purpose.</p>
+
+      <div class="highlight-box" style="background:linear-gradient(135deg,rgba(107,76,122,0.08),rgba(107,76,122,0.12));border-color:rgba(107,76,122,0.2);">
+        <span class="hi-icon">🛡️</span>
+        <p>The extension does <strong>not</strong> record, store, or transmit which sites you visit in incognito. The only data written during incognito browsing is the same streak and redirect count that would be recorded in a regular window — nothing more.</p>
+      </div>
+
+      <p>Chrome will show a warning when you install the extension that it can read browsing activity in incognito mode. This is a standard Chrome disclosure for any extension with this setting — it does not mean we collect or share that activity.</p>
+    </div>
+  </div>
+
+  <!-- 4. Permissions -->
+  <div class="section-card card-sky reveal" id="permissions">
+    <span class="section-icon">🔑</span>
+    <h2 class="section-title">Why we need broad permissions</h2>
+    <div class="section-body">
+      <p>Ploomira requests access to <strong>all URLs</strong> and uses the <strong>webNavigation</strong> API. We understand this sounds broad — here is exactly why it's necessary.</p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Permission</th>
+            <th>Why we need it</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>&lt;all_urls&gt;</strong></td>
+            <td>Users can block any domain they choose. Because the blocked list is dynamic and user-defined, it's impossible to declare specific origins at install time. We must be allowed to check every navigation against your personal rules.</td>
+          </tr>
+          <tr>
+            <td><strong>webNavigation</strong></td>
+            <td>We intercept the navigation <em>before</em> the page loads so we can redirect immediately. Without this, blocked pages would briefly load before being redirected — exposing users to the content they're trying to avoid.</td>
+          </tr>
+          <tr>
+            <td><strong>tabs</strong></td>
+            <td>Required to update a tab's URL when redirecting to a healthy destination site.</td>
+          </tr>
+          <tr>
+            <td><strong>storage</strong></td>
+            <td>Saves your rules, streaks, and settings locally in the browser.</td>
+          </tr>
+          <tr>
+            <td><strong>alarms</strong></td>
+            <td>Fires a background check every minute to enforce daily time limits on rules that have them configured.</td>
+          </tr>
+          <tr>
+            <td><strong>notifications</strong></td>
+            <td>Sends you an optional warning notification when you're approaching your daily time limit for a rule.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="warn-box">
+        <span class="hi-icon">👁️</span>
+        <p>The <strong>webNavigation</strong> listener only reads the URL of a navigation to check it against your rules. It does not read page content, cookies, form data, or any other part of a web page.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. No sell -->
+  <div class="section-card card-stone reveal" id="no-sell">
+    <span class="section-icon">🚫</span>
+    <h2 class="section-title">What we will never do</h2>
+    <div class="section-body">
+      <p>We believe clarity here matters more than any legal boilerplate.</p>
+
+      <div class="highlight-box" style="background:linear-gradient(135deg,rgba(44,24,16,0.06),rgba(44,24,16,0.09));border-color:rgba(44,24,16,0.15);">
+        <span class="hi-icon">📋</span>
+        <p>Ploomira will <strong>never</strong>:<br><br>
+        — Sell, rent, or share your data with advertisers or third parties<br>
+        — Build a profile of your browsing habits for marketing<br>
+        — Transmit your blocked-site list, mood journal, or streak data to any server<br>
+        — Use your data to train machine learning models<br>
+        — Insert ads or sponsored redirects into your experience<br>
+        — Access data from any tab you haven't navigated to a blocked domain on
+        </p>
+      </div>
+
+      <p>Ploomira is a tool built to serve you — not to extract value from your attention or behaviour.</p>
+    </div>
+  </div>
+
+  <div class="divider">✦</div>
+
+  <!-- 6. Children -->
+  <div class="section-card reveal" id="children">
+    <span class="section-icon">🧒</span>
+    <h2 class="section-title">Children's privacy</h2>
+    <div class="section-body">
+      <p>Ploomira is designed to be used by anyone, including minors, to block harmful content. We do not knowingly collect any personal information from children under 13 (or the applicable age in your jurisdiction).</p>
+      <p>Because all data is stored locally and no accounts are required, Ploomira collects no personal information at all — making it inherently safe for use by children under parental guidance.</p>
+    </div>
+  </div>
+
+  <!-- 7. Changes -->
+  <div class="section-card reveal" id="changes">
+    <span class="section-icon">📝</span>
+    <h2 class="section-title">Changes to this policy</h2>
+    <div class="section-body">
+      <p>If we ever make a meaningful change to how Ploomira handles data, we will:</p>
+      <p>
+        &nbsp;1. Update the "Last updated" date at the top of this page<br>
+        &nbsp;2. Bump the extension version and include a changelog entry<br>
+        &nbsp;3. Where possible, notify users via the extension popup
+      </p>
+      <p>We will never make a change that results in your data being sent externally without first obtaining your explicit consent through an in-extension prompt.</p>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <div class="contact-strip reveal" id="contact">
+    <h2>Questions? We're human.</h2>
+    <p>If you have any questions, concerns, or just want to say hi, we'd love to hear from you. Privacy questions get priority responses.</p>
+    <a href="mailto:privacy@ploomira.com" class="btn">✉️ &nbsp; privacy@ploomira.com</a>
+  </div>
+
+</main>
+
+<!-- Back to top -->
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<!-- Footer -->
+<footer>
+  <p>© 2026 Ploomira &nbsp;·&nbsp; <a href="privacy-policy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="index.html">Home</a></p>
+  <p style="margin-top:8px">Built with 🌿 to help you bloom.</p>
+</footer>
+
+<script>
+/* ── Custom cursor ── */
+const dot = document.getElementById('cursor-dot');
+document.addEventListener('mousemove', e => {
+  dot.style.left = e.clientX + 'px';
+  dot.style.top  = e.clientY + 'px';
+});
+
+/* ── Hamburger nav ── */
+const hamburger   = document.getElementById('hamburger');
+const navDrawer   = document.getElementById('nav-drawer');
+const navOverlay  = document.getElementById('nav-overlay');
+function toggleNav() {
+  hamburger.classList.toggle('open');
+  navDrawer.classList.toggle('open');
+  navOverlay.classList.toggle('open');
+}
+hamburger.addEventListener('click', toggleNav);
+navOverlay.addEventListener('click', toggleNav);
+
+/* ── Reading progress bar ── */
+const readingBar = document.getElementById('reading-bar');
+window.addEventListener('scroll', () => {
+  const scrollTop  = window.scrollY;
+  const docHeight  = document.documentElement.scrollHeight - window.innerHeight;
+  const pct        = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  readingBar.style.width = pct + '%';
+});
+
+/* ── Scroll-reveal for .reveal elements ── */
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      // Stagger cards that appear together
+      setTimeout(() => entry.target.classList.add('visible'), i * 60);
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+revealEls.forEach(el => revealObserver.observe(el));
+
+/* ── Back to top ── */
+const backTop = document.getElementById('back-top');
+window.addEventListener('scroll', () => {
+  backTop.classList.toggle('show', window.scrollY > 400);
+});
+backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* ── Stagger petal animation delays on load ── */
+document.querySelectorAll('.petal').forEach((p, i) => {
+  p.style.animationDelay = `${-i * 2.3}s`;
+});
+</script>
+</body>
+</html>
